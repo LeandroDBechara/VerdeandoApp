@@ -1,50 +1,82 @@
-# Welcome to your Expo app 👋
+# Verdeando App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Mobile app that rewards people for recycling. Users find nearby recycling points, register what they recycle, earn points and redeem them for rewards. It runs on the [Verdeando API](https://github.com/LeandroDBechara/VerdeandoBack), shared with an [educational game](https://github.com/LeandroDBechara/VerdeandoTheGame).
 
-## Get started
+**Stack:** React Native 0.81 · Expo 54 · TypeScript · Expo Router · React Hook Form · Zod · Google Maps · Mapbox
 
-1. Install dependencies
+<p align="center">
+  <img src="https://raw.githubusercontent.com/LeandroDBechara/LeandroDBechara/main/public/projects/VerdeandoApp/login.jpg" width="200" alt="Login screen">
+  <img src="https://raw.githubusercontent.com/LeandroDBechara/LeandroDBechara/main/public/projects/VerdeandoApp/mapa.jpg" width="200" alt="Map of recycling points">
+  <img src="https://raw.githubusercontent.com/LeandroDBechara/LeandroDBechara/main/public/projects/VerdeandoApp/puntoverde.jpg" width="200" alt="New recycling point form">
+  <img src="https://raw.githubusercontent.com/LeandroDBechara/LeandroDBechara/main/public/projects/VerdeandoApp/intercambio.jpg" width="200" alt="Exchange history with QR code">
+</p>
 
-   ```bash
-   npm install
-   ```
+*The interface is in Spanish. Some screens have been restyled since these captures.*
 
-2. Start the app
+## Features
 
-   ```bash
-    npx expo start
-   ```
+- **Recycling map:** search recycling points and filter them by accepted material.
+- **QR exchanges:** the user registers materials and weights and gets a QR code. A collaborator scans it at the recycling point to confirm the exchange and credit the points.
+- **Rewards:** redeem points in the coupon section.
+- **Events:** campaigns whose codes multiply the points earned.
+- **Rankings and statistics:** leaderboards by points, recycled weight and event participation, plus a monthly chart of the user's own exchanges.
+- **Community news:** environmental articles that can be saved as favorites.
+- **Collaborator tools:** create and manage recycling points, picking the address on the map.
 
-In the output, you'll find options to open the app in a
+## Technical highlights
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- **File-based navigation** with Expo Router: an authentication flow and six tabs.
+- **State by domain:** one React Context per area (user, exchanges, recycling points, rewards, events, rankings, news).
+- **Validated forms** with React Hook Form and Zod.
+- **Geocoding both ways** with Mapbox: address to coordinates, and map tap to address.
+- **EAS build profiles** for development, preview and production, including an APK.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Project structure
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+app/          # Screens and navigation (Expo Router)
+components/   # Map, QR scanner, coupons, charts, modals
+contexts/     # State and API calls, one context per domain
+constants/    # Colors and shared styles
+hooks/        # Theme and onboarding hooks
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting started
 
-## Learn more
+You need Node.js, Yarn, and an Android or iOS device or emulator.
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+git clone https://github.com/LeandroDBechara/VerdeandoApp.git
+cd VerdeandoApp
+yarn install
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Create a `.env` file:
 
-## Join the community
+| Variable | Purpose |
+|---|---|
+| `EXPO_PUBLIC_GOOGLE_MAPS_API_KEY` | Map display |
+| `EXPO_PUBLIC_MAPBOX_TOKEN` | Address search when creating a recycling point |
+| `EXPO_PUBLIC_WEB_CLIENT`, `EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT`, `EXPO_PUBLIC_GOOGLE_IOS_CLIENT` | Google sign-in |
+| `EXPO_PUBLIC_FACEBOOK_ANDROID_CLIENT`, `EXPO_PUBLIC_FACEBOOK_IOS_CLIENT` | Facebook sign-in |
 
-Join our community of developers creating universal apps.
+Then build and run the app:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+yarn android   # or: yarn ios
+```
+
+[BUILD_DEV.md](BUILD_DEV.md) (in Spanish) covers development builds with EAS. The app calls the hosted API, so you don't need to run the backend locally.
+
+## Status
+
+In development. Email and password login is complete. Google and Facebook sign-in are still being integrated with the API.
+
+## Contributors
+
+Leandro David Bechara and Alvaro Avellino.
+
+## Author
+
+**Leandro David Bechara** · Information Systems Engineer
+[Portfolio](https://leandro-d-bechara.vercel.app) · [LinkedIn](https://www.linkedin.com/in/leandrodavidbechara) · [GitHub](https://github.com/LeandroDBechara)
